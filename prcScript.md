@@ -1,3 +1,7 @@
+prcScript provides a custom Lua environment to edit files.
+
+example code:
+```lua
 Param.open_dir = "Path/To/Ultimate/Root"
 Param.save_dir = "mods" -- can specify absolute or relative paths
 
@@ -36,3 +40,4 @@ do
 end
 
 print("elapsed: "..clock() - start)
+```
