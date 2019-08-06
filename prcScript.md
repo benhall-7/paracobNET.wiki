@@ -9,7 +9,7 @@ local start = clock()
 
 do
     local root = Param:open("fighter/common/param/fighter_param.prc")
-    local t = root:get_child("fighter_param_table"):totable()
+    local t = root:by_label("fighter_param_table"):totable()
 
     local mods = {
         mario = {
@@ -26,12 +26,12 @@ do
     local sublen = #"fighter_kind_" + 1
     for _, p in ipairs(t) do
         -- note: requires param labels to be loaded (use '-l ParamLabels.csv')
-        local kind = p:get_child("fighter_kind").value
+        local kind = p:by_label("fighter_kind").value
         local name = string.sub(kind, sublen)
 
         if mods[name] then
             for param_name, value in pairs(mods[name]) do
-                p:get_child(param_name).value = value
+                p:by_label(param_name).value = value
             end
         end
     end
