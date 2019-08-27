@@ -9,7 +9,7 @@ local start = clock()
 
 do
     local root = Param:open("fighter/common/param/fighter_param.prc")
-    local t = root:by_label("fighter_param_table"):totable()
+    local t = root:by_label("fighter_param_table"):to_table()
 
     local mods = {
         mario = {
