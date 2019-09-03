@@ -2,7 +2,7 @@ prcScript provides a custom Lua environment to edit files.
 
 example code:
 ```lua
-Param.open_dir = "Path/To/Ultimate/Root"
+Param.open_dir = "Path/To/Root/Folder/of/Game/Files"
 Param.save_dir = "mods" -- can specify absolute or relative paths
 
 local start = clock()
@@ -23,14 +23,21 @@ do
         }
     }
 
-    local sublen = #"fighter_kind_" + 1
-    for _, p in ipairs(t) do
-        -- note: requires param labels to be loaded (use '-l ParamLabels.csv')
-        local kind = p:by_label("fighter_kind").value
-        local name = string.sub(kind, sublen)
+    do
+        --convert the indeces of the table from strings to their hash
+        local _mods = {}
+        for name, t in pairs(mods) do
+            _mods[hash("fighter_kind_"..name)] = t
+        end
+        mods = _mods
+    end
 
-        if mods[name] then
-            for param_name, value in pairs(mods[name]) do
+    for _, p in ipairs(t) do
+        local ft_kind_hash = p:by_label("fighter_kind").value
+        local mod_table = mods[ft_kind_hash]
+
+        if mod_table then
+            for param_name, value in pairs(mod_table) do
                 p:by_label(param_name).value = value
             end
         end
