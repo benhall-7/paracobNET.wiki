@@ -2,13 +2,13 @@ prcScript provides a custom Lua environment to edit files.
 
 example code:
 ```lua
-Param.open_dir = "Path/To/Root/Folder/of/Game/Files"
-Param.save_dir = "mods" -- can specify absolute or relative paths
+Lib.open_dir = "Path/To/Root/Folder/of/Game/Files"
+Lib.save_dir = "mods" -- can specify absolute or relative paths
 
 local start = clock()
 
 do
-    local root = Param:open("fighter/common/param/fighter_param.prc")
+    local root = Lib:open("fighter/common/param/fighter_param.prc")
     local t = root:by_label("fighter_param_table"):to_table()
 
     local mods = {
@@ -43,7 +43,7 @@ do
         end
     end
 
-    Param:save(root) -- saves to "mods/fighter/common/param/fighter_param.prc"
+    Lib:save(root) -- saves to "mods/fighter/common/param/fighter_param.prc"
 end
 
 print("elapsed: "..clock() - start)
