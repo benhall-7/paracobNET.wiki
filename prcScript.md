@@ -8,8 +8,9 @@ Lib.save_dir = "mods" -- can specify absolute or relative paths
 local start = clock()
 
 do
-    local root = Lib:open("fighter/common/param/fighter_param.prc")
-    local t = root:by_label("fighter_param_table"):to_table()
+    local root = assert(Lib:open("fighter/common/param/fighter_param.prc"))
+    -- "t" here means a table containing each fighter param struct
+    local t = assert(root:by_hash(hash("fighter_param_table"))):to_table()
 
     local mods = {
         mario = {
@@ -33,12 +34,12 @@ do
     end
 
     for _, p in ipairs(t) do
-        local ft_kind_hash = p:by_label("fighter_kind").value
+        local ft_kind_hash = assert(p:by_hash(hash("fighter_kind"))).value
         local mod_table = mods[ft_kind_hash]
 
         if mod_table then
             for param_name, value in pairs(mod_table) do
-                p:by_label(param_name).value = value
+                assert(p:by_hash(hash(param_name))).value = value
             end
         end
     end
